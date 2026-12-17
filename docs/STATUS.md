@@ -6,7 +6,7 @@ Updated: 2026-12-17, Claude
 Keep the skill reliable for real use across Claude Code and Codex, and decide whether it should gain an agent-to-agent messaging channel.
 
 ## In progress
-- Nothing. No open issues or PRs.
+- No implementation work in progress and no open issues.
 
 ## Done recently
 - 2026-10-30 Native Agent tool in Claude Code, ephemeral hosts, cloud sessions without quota data (PR #1, merged).
@@ -17,7 +17,7 @@ Keep the skill reliable for real use across Claude Code and Codex, and decide wh
 - None recorded yet.
 
 ## Next steps
-1. Add CI: GitHub Actions running the unit tests on Windows/Linux/macOS with a pinned Python, plus a check that both `plugin.json` files and marketplace files parse and share one version.
+1. Add CI: GitHub Actions running the unit tests on Windows/Linux/macOS with a pinned Python, plus a check that both `plugin.json` files and both marketplace files parse, and that every `version` field among them agrees (`.agents/plugins/marketplace.json` currently has no `version` field, so it is only checked for valid JSON).
 2. README: the "Проверка" section omits `test_launch`; the file table omits `launch.py` and its `wait` command.
 3. One cheap, approved trial run of `claude -p` by the recipe, and record the result in README "Ограничения".
 4. Add a fixture test for `codex_usage.py` against a recent Codex log sample (the log format is undocumented).
