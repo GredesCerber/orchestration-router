@@ -1,31 +1,34 @@
 # Status
 
-Updated: 2026-12-17, Claude
+Updated: 2026-12-18, Claude
 
 ## Goal
-Keep the skill reliable for real use across Claude Code and Codex, and decide whether it should gain an agent-to-agent messaging channel.
+Wind the project down: once its unique part (subscription quota readers) lives in agent-crew, archive this repository on GitHub.
 
 ## In progress
-- No implementation work in progress and no open issues.
+- Quota awareness is being moved into agent-crew: GredesCerber/agent-crew#196 (recognise a usage-limit exit in `crew worker`) and GredesCerber/agent-crew#197 (check remaining quota before claiming; ports the idea of `scripts/codex_usage.py`). Work there is done by the agent-crew chat; not started as of this update.
+- No feature work here.
 
 ## Done recently
-- 2026-10-30 Native Agent tool in Claude Code, ephemeral hosts, cloud sessions without quota data (PR #1, merged).
-- 2026-10-23 `launch.py`: UTF-8 output and a `wait` command.
+- 2026-12-18 Reviewed the project's value against agent-crew, the owner's native subagent setup and the ecosystem; decided to archive (see Decisions).
 - 2026-12-17 Added `AGENTS.md` and this file.
+- 2026-10-30 Native Agent tool in Claude Code, ephemeral hosts, cloud sessions without quota data (PR #1, merged).
 
 ## Decisions
-- None recorded yet.
+- 2026-12-18 - Archive this repository after GredesCerber/agent-crew#197 lands - its only unique parts are the quota readers (moving to agent-crew) and a few notes; `launch.py` duplicates agent-crew's headless adapters and the coordination steps duplicate native subagent setups. Archive, not delete: agent-crew#197 links to `codex_usage.py`, and archiving is reversible.
+- 2026-12-18 - No agent-to-agent mailbox here - same-machine messaging already exists natively, cross-machine coordination is agent-crew's GitHub board.
 
 ## Next steps
-1. Add CI: GitHub Actions running the unit tests on Windows/Linux/macOS with a pinned Python, plus a check that both `plugin.json` files and both marketplace files parse, and that every `version` field among them agrees (`.agents/plugins/marketplace.json` currently has no `version` field, so it is only checked for valid JSON).
-2. README: the "Проверка" section omits `test_launch`; the file table omits `launch.py` and its `wait` command.
-3. One cheap, approved trial run of `claude -p` by the recipe, and record the result in README "Ограничения".
-4. Add a fixture test for `codex_usage.py` against a recent Codex log sample (the log format is undocumented).
-5. Release: version bump, CHANGELOG, tag.
+1. Wait for GredesCerber/agent-crew#197 to merge.
+2. Move the remaining useful notes out: the Codex image-generation recipe ("generate only, do not copy", `references/executors.md`) and the Agent tool worktree/fork caveats. Destination (agent-crew docs or the owner's global skills) is still open.
+3. Add an "archived, see agent-crew" note at the top of `README.md`.
+4. Archive the repository on GitHub (needs the owner's explicit yes at that moment).
+
+Not planned any more: CI, a release, a trial `claude -p` run, new features.
 
 ## Open questions
-- Agent-to-agent messaging: same-machine channels already exist (Claude Code cross-session messaging, mcp_agent_mail_rust); cross-machine coordination is agent-crew's GitHub board. Should this skill use agent-crew as its task board (`crew task next` / `crew pr open`), should agent-crew gain a fast channel, or should this skill get its own mailbox layer? Recommendation so far: avoid a second coordination system beside agent-crew.
+- Where should the Codex image recipe and the Agent tool notes live after archiving?
 
 ## Gotchas
-- `codex mcp-server` may be deprecated in favour of Codex App Server (seen in non-English docs, unconfirmed) - check before relying on it in `references/executors.md`.
-- The Codex usage log format can change without notice; `codex_usage.py` then reports "not found".
+- README says a full `claude -p` run was never verified, while `references/executors.md` records a tiny read-only run of each engine on 2026-10-21; not worth fixing before archiving.
+- The Codex usage log format is undocumented; `codex_usage.py` reports "not found" if it changes.
