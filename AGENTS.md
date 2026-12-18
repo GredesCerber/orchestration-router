@@ -25,6 +25,7 @@ A host-neutral agent skill: the agent that loads it (Codex, Claude Code or anoth
 - Commits: one short imperative/descriptive English subject, no Conventional Commits prefix (see `git log`).
 - Paths inside the skill stay relative; scripts stay dependency-free and cross-platform (Windows and macOS/Linux).
 - Work on a branch and merge through a PR.
+- Scratch output stays outside the repository: `launch.py --run-dir`, test logs, experiments, extra worktrees and drafts go to the owner's separate work folder. The repo holds only working code and docs.
 - The repo is public: no personal data, tokens, local paths of the owner, or private chat content.
 
 ## Approval in this project
