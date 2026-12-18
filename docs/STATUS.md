@@ -20,14 +20,14 @@ Wind the project down: once its unique part (subscription quota readers) lives i
 
 ## Next steps
 1. Wait for GredesCerber/agent-crew#197 to merge.
-2. Move the remaining useful notes out: the Codex image-generation recipe ("generate only, do not copy", `references/executors.md`) and the Agent tool worktree/fork caveats. Destination (agent-crew docs or the owner's global skills) is still open.
+2. The Codex image-generation recipe and the Codex model-refusal note (`references/executors.md`) move to a shared `codex-images` skill in the owner's agent-config, written by the chat that owns that setup, pending the owner's yes there. Then replace that section of `executors.md` with a one-line pointer. The Agent tool fork/worktree caveats are dropped (the fork behaviour is in the tool's own description; the worktree note matters only to agent-crew).
 3. Add an "archived, see agent-crew" note at the top of `README.md`.
 4. Archive the repository on GitHub (needs the owner's explicit yes at that moment).
 
 Not planned any more: CI, a release, a trial `claude -p` run, new features.
 
 ## Open questions
-- Where should the Codex image recipe and the Agent tool notes live after archiving?
+- None.
 
 ## Gotchas
 - README says a full `claude -p` run was never verified, while `references/executors.md` records a tiny read-only run of each engine on 2026-10-21; not worth fixing before archiving.
