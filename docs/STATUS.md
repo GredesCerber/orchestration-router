@@ -6,7 +6,7 @@ Updated: 2026-12-18, Claude
 Wind the project down: once its unique part (subscription quota readers) lives in agent-crew, archive this repository on GitHub.
 
 ## In progress
-- Quota awareness is being moved into agent-crew: GredesCerber/agent-crew#196 (recognise a usage-limit exit in `crew worker`) and GredesCerber/agent-crew#197 (check remaining quota before claiming; ports the idea of `scripts/codex_usage.py`). Work there is done by the agent-crew chat; not started as of this update.
+- Quota awareness is being moved into agent-crew: GredesCerber/agent-crew#196 (recognise a usage-limit exit in `crew worker`) and GredesCerber/agent-crew#197 (check remaining quota before claiming; ports the idea of `scripts/codex_usage.py`). Work there is done by the agent-crew chat. As of 2026-12-18: #196 claimed (in progress), #197 ready (not started).
 - No feature work here.
 
 ## Done recently
