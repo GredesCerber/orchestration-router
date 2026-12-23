@@ -2,6 +2,8 @@
 
 # orchestration-router
 
+> **Archived, no longer developed.** Its useful part, checking how much of a subscription is left before an agent takes a task, now lives in [agent-crew](https://github.com/GredesCerber/agent-crew).
+
 **Give a big job to one AI agent, and it splits the work between the others without letting them edit the same files.**
 
 ![plan_wave.py on four demo tasks: two can start now, one waits because it would edit the same files, one waits for another task](docs/images/wave.svg)
