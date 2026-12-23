@@ -2,6 +2,10 @@
 
 # orchestration-router
 
+**Give a big job to one AI agent, and it splits the work between the others without letting them edit the same files.**
+
+![plan_wave.py on four demo tasks: two can start now, one waits because it would edit the same files, one waits for another task](docs/images/wave.svg)
+
 **A host-neutral skill for AI coding agents that splits a large piece of work across the executors you have: the host's own subagents, Claude Code CLI, Codex CLI and APIs you have authorized.**
 
 Whichever agent loads the skill (Codex, Claude Code or another harness) becomes the coordinator, and every other agent CLI becomes an executor. The coordinator finds what is available, routes each task to the executor that has the right tool, picks the model and reasoning effort, checks remaining usage limits, keeps two workers from writing the same files, and accepts results only after checking the artifacts.
